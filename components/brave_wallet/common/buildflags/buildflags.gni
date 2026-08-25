@@ -6,7 +6,9 @@
 import("//brave/components/brave_origin/buildflags/buildflags.gni")
 
 declare_args() {
-  enable_brave_wallet = !is_brave_origin_branded
+  # Nel : portefeuille crypto retire du produit (hors perimetre du projet).
+  # Valeur amont : !is_brave_origin_branded
+  enable_brave_wallet = false
 
   # Enables unclocking wallet with passoword set by command line.
   # Only for dev builds.
