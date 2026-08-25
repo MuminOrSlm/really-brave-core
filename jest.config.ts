@@ -67,7 +67,7 @@ function getBuildConfig() {
   // Default to all features enabled if no config found
   return {
     enable_ai_chat: true,
-    enable_brave_wallet: true,
+    enable_brave_wallet: false, // Nel : portefeuille retire
     enable_email_aliases: true,
   }
 }
@@ -135,13 +135,6 @@ const jestConfig: Config = {
     '^brave-ui$': '<rootDir>/node_modules/@brave/brave-ui',
     '^brave-ui\\/(.*)': '<rootDir>/node_modules/@brave/brave-ui/$1',
     '^\\$test-utils\\/(.*)': '<rootDir>/components/test/$1',
-
-    // mocks for brave-wallet and brave-rewards proxies
-    '\\/brave_rewards_api_proxy$':
-      '<rootDir>/components/brave_wallet_ui/'
-      + 'common/async/__mocks__/brave_rewards_api_proxy.ts',
-    '\\/bridge$':
-      '<rootDir>/components/brave_wallet_ui/common/async/__mocks__/bridge.ts',
 
     // TODO(https://github.com/brave/brave-browser/issues/54640): The ordering
     // here can get problematic for devs who have more than 1 build type at a
