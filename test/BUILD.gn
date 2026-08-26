@@ -222,7 +222,6 @@ test("brave_unit_tests") {
     "//brave/components/brave_shields/core/test:unit_tests",
     "//brave/components/brave_sync:network_time_helper",
     "//brave/components/brave_user_agent/browser:unit_tests",
-    "//brave/components/challenge_bypass_ristretto:unit_tests",
     "//brave/components/child_process_monitor:unittests",
     "//brave/components/constants",
     "//brave/components/de_amp/browser/test:unit_tests",
@@ -901,15 +900,6 @@ if (!is_android) {
       deps += [ "//brave/components/sidebar/browser" ]
     }
 
-    if (enable_brave_rewards) {
-      sources +=
-          [ "//brave/browser/net/brave_network_audit_rewards_browsertest.cc" ]
-      deps += [
-        "//brave/browser/brave_rewards",
-        "//brave/components/brave_rewards/content",
-      ]
-    }
-
     if (enable_brave_ads) {
       deps += [ "//brave/components/brave_ads/core/public:headers" ]
     }
@@ -1415,11 +1405,6 @@ test("brave_browser_tests") {
       "//chrome/browser/ui/web_applications",
       "//ui/base/clipboard:clipboard_test_support",
     ]
-
-    if (enable_brave_rewards) {
-      sources += [ "//brave/browser/ui/views/brave_actions/brave_actions_container_browsertest.cc" ]
-      deps += [ "//brave/browser/ui/views/brave_actions" ]
-    }
 
     if (enable_brave_wallet) {
       sources +=

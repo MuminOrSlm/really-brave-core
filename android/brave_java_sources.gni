@@ -12,7 +12,6 @@ import("//brave/android/java/org/chromium/chrome/browser/playlist/sources.gni")
 import("//brave/base/brave_base_shared_preferences_java.gni")
 import("//brave/browser/autofill/android/java_sources.gni")
 import("//brave/browser/bookmarks/android/sources.gni")
-import("//brave/browser/brave_ads/android/java_sources.gni")
 import("//brave/browser/hub/internal/android/java/java_sources.gni")
 import("//brave/browser/incognito/android/java_sources.gni")
 import("//brave/browser/share/android/java_sources.gni")
@@ -513,7 +512,6 @@ brave_java_sources = [
   "../../brave/android/java/org/chromium/chrome/browser/youtube_script_injector/BraveYouTubeScriptInjectorNativeHelper.java",
 ]
 
-brave_java_sources += brave_ads_java_sources
 brave_java_sources += brave_browser_autofill_service_java_sources
 brave_java_sources += brave_components_embedder_support_java_sources
 brave_java_sources += brave_components_signin_java_sources

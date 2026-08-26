@@ -359,7 +359,6 @@ if (enable_brave_ads) {
     "//brave/browser/brave_ads/creatives/search_result_ad",
     "//brave/browser/brave_ads/tabs",
     "//brave/browser/notifications",
-    "//brave/browser/ui/webui/ads_internals",
     "//brave/components/brave_ads/browser",
     "//brave/components/brave_ads/core",
   ]

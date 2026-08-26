@@ -78,11 +78,6 @@ if (toolkit_views) {
   }
 }
 
-if (enable_brave_ads) {
-  brave_ui_allow_circular_includes_from +=
-      [ "//brave/browser/ui/webui/ads_internals" ]
-}
-
 if (enable_speedreader) {
   brave_ui_allow_circular_includes_from += [ "//brave/browser/ui/speedreader" ]
 }

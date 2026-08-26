@@ -209,8 +209,6 @@ source_set("ui") {
       "webui/brave_rewards/rewards_page_ui.h",
       "webui/brave_rewards/rewards_web_ui_utils.cc",
       "webui/brave_rewards/rewards_web_ui_utils.h",
-      "webui/brave_rewards_internals_ui.cc",
-      "webui/brave_rewards_internals_ui.h",
     ]
   }
 
@@ -1254,13 +1252,6 @@ source_set("ui") {
       "//brave/browser/ui/views/brave_actions",
       "//chrome/browser/ui/views:layout_provider",
     ]
-
-    if (enable_brave_rewards) {
-      sources += [
-        "views/brave_actions/brave_rewards_action_view.cc",
-        "views/brave_actions/brave_rewards_action_view.h",
-      ]
-    }
 
     if (enable_extensions) {
       sources += [

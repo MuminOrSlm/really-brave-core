@@ -177,11 +177,6 @@
 #include "brave/components/local_ai/core/on_device_speech_recognition.mojom.h"
 #endif
 
-#if BUILDFLAG(ENABLE_BRAVE_ADS)
-#include "brave/browser/ui/webui/ads_internals/ads_internals_ui.h"
-#include "brave/components/services/bat_ads/public/interfaces/bat_ads.mojom.h"
-#endif
-
 #if BUILDFLAG(ENABLE_BRAVE_REWARDS)
 #include "brave/browser/ui/webui/brave_rewards/rewards_page_ui.h"
 #include "brave/components/brave_rewards/content/rewards_protocol_navigation_throttle.h"
@@ -701,10 +696,6 @@ void BraveContentBrowserClient::RegisterTrustedWebUIInterfaceBrokers(
         .Add<ai_chat::mojom::UntrustedService>();
   }
 #endif
-
-#if BUILDFLAG(ENABLE_BRAVE_ADS)
-  registry.ForWebUI<AdsInternalsUI>().Add<bat_ads::mojom::AdsInternals>();
-#endif  // BUILDFLAG(ENABLE_BRAVE_ADS)
 
   if (base::FeatureList::IsEnabled(skus::features::kSkusFeature)) {
     registry.ForWebUI<SkusInternalsUI>().Add<skus::mojom::SkusInternals>();
