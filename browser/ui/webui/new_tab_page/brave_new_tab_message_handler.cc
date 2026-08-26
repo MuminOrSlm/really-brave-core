@@ -366,17 +366,10 @@ void BraveNewTabMessageHandler::OnJavascriptAllowed() {
       kNewTabPageHideAllWidgets,
       base::BindRepeating(&BraveNewTabMessageHandler::OnPreferencesChanged,
                           base::Unretained(this)));
-
-  bat_ads_observer_receiver_.reset();
-  if (ads_service_) {
-    ads_service_->AddBatAdsObserver(
-        bat_ads_observer_receiver_.BindNewPipeAndPassRemote());
-  }
 }
 
 void BraveNewTabMessageHandler::OnJavascriptDisallowed() {
   pref_change_registrar_.RemoveAll();
-  bat_ads_observer_receiver_.reset();
   weak_ptr_factory_.InvalidateWeakPtrs();
 }
 
@@ -658,8 +651,4 @@ base::DictValue BraveNewTabMessageHandler::GetAdsDataDictionary() const {
   return base::DictValue().Set(
       kNeedsBrowserUpgradeToServeAds,
       ads_service_->IsBrowserUpgradeRequiredToServeAds());
-}
-
-void BraveNewTabMessageHandler::OnBrowserUpgradeRequiredToServeAds() {
-  FireWebUIListener("new-tab-ads-data-updated", GetAdsDataDictionary());
 }

@@ -9,14 +9,12 @@ import '$web-common/strings'
 import {
   BraveNewsStrings,
   BraveNewTabPageStrings,
-  BraveRewardsStrings,
   BraveOmniboxStrings,
 } from 'gen/components/grit/brave_components_webui_strings'
 
 declare global {
   interface Strings {
     BraveNewTabPageStrings: typeof BraveNewTabPageStrings
-    BraveRewardsStrings: typeof BraveRewardsStrings
     BraveOmniboxStrings: typeof BraveOmniboxStrings
   }
 }
@@ -24,7 +22,6 @@ declare global {
 export type StringKey =
   | BraveNewTabPageStrings
   | BraveNewsStrings
-  | BraveRewardsStrings
   | BraveOmniboxStrings
 
 export function getString(key: StringKey) {

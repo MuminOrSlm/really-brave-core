@@ -19,7 +19,6 @@
 #include "brave/browser/ui/webui/brave_webui_source.h"
 #include "brave/components/ai_chat/core/common/buildflags/buildflags.h"
 #include "brave/components/brave_news/common/buildflags/buildflags.h"
-#include "brave/components/brave_rewards/core/buildflags/buildflags.h"
 #include "brave/components/brave_search_conversion/pref_names.h"
 #include "brave/components/brave_talk/buildflags/buildflags.h"
 #include "brave/components/brave_vpn/common/buildflags/buildflags.h"
@@ -61,10 +60,6 @@
 #if BUILDFLAG(ENABLE_BRAVE_NEWS)
 #include "brave/components/brave_news/common/features.h"
 #include "brave/components/brave_news/common/pref_names.h"
-#endif
-
-#if BUILDFLAG(ENABLE_BRAVE_REWARDS)
-#include "brave/browser/brave_rewards/rewards_util.h"
 #endif
 
 #if BUILDFLAG(ENABLE_BRAVE_VPN)
@@ -212,13 +207,6 @@ void NewTabPageInitializer::AddLoadTimeValues() {
       GetSearchDefaultHost(
           RegionalCapabilitiesServiceFactory::GetForProfile(profile)));
 
-#if BUILDFLAG(ENABLE_BRAVE_REWARDS)
-  source_->AddBoolean("rewardsFeatureEnabled",
-                      brave_rewards::IsSupportedForProfile(profile));
-#else
-  source_->AddBoolean("rewardsFeatureEnabled", false);
-#endif
-
 #if BUILDFLAG(ENABLE_BRAVE_VPN)
   bool vpn_feature_enabled = brave_vpn::IsBraveVPNEnabled(prefs);
 #else
@@ -278,7 +266,6 @@ void NewTabPageInitializer::AddLoadTimeValues() {
 void NewTabPageInitializer::AddStrings() {
   source_->AddLocalizedStrings(webui::kBraveNewTabPageStrings);
   source_->AddLocalizedStrings(webui::kBraveNewsStrings);
-  source_->AddLocalizedStrings(webui::kBraveRewardsStrings);
   source_->AddLocalizedStrings(webui::kBraveOmniboxStrings);
   source_->AddLocalizedStrings(webui::kAiChatStrings);
 }
@@ -287,8 +274,6 @@ void NewTabPageInitializer::AddPluralStrings() {
   auto handler = std::make_unique<PluralStringHandler>();
   handler->AddLocalizedString("BRAVE_NEWS_SOURCE_COUNT",
                               IDS_BRAVE_NEWS_SOURCE_COUNT);
-  handler->AddLocalizedString("REWARDS_CONNECTED_ADS_VIEWED_TEXT",
-                              IDS_REWARDS_CONNECTED_ADS_VIEWED_TEXT);
   web_ui_->AddMessageHandler(std::move(handler));
 }
 

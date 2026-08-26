@@ -18,7 +18,6 @@ transpile_web_ui("resources") {
     "//brave/browser/resources/brave_new_tab_page_refresh/",
     "//brave/components/ai_chat/resources/",
     "//brave/components/brave_news/browser/resources/",
-    "//brave/components/brave_rewards/resources/",
   ]
   deps = [
     "//brave/browser/ui/webui/brave_new_tab_page_refresh:mojom_js",
@@ -30,7 +29,6 @@ transpile_web_ui("resources") {
     "//brave/components/ai_chat/core/common/mojom:mojom_js",
     "//brave/components/brave_ads/core/mojom:mojom_js",
     "//brave/components/brave_news/common:mojom_js",
-    "//brave/components/brave_rewards/core/mojom:webui_js",
     "//brave/components/brave_vpn/common/mojom:mojom_js",
     "//brave/components/ntp_background_images/browser/mojom:mojom_js",
     "//brave/components/resources:strings",

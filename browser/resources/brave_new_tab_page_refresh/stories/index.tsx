@@ -13,14 +13,12 @@ import { BackgroundContext } from '../context/background_context'
 import { SearchContext } from '../context/search_context'
 import { TopSitesContext } from '../context/top_sites_context'
 import { VpnContext } from '../context/vpn_context'
-import { RewardsContext } from '../context/rewards_context'
 
 import { createNewTabStore } from './mock_new_tab_store'
 import {
   createBackgroundStore,
   updateSponsoredBackground,
 } from './mock_background_store'
-import { createRewardsStore } from './mock_rewards_store'
 import { createSearchStore } from './mock_search_store'
 import { createTopSitesStore } from './mock_top_sites_store'
 import { createVpnStore } from './mock_vpn_store'
@@ -39,7 +37,6 @@ function StorybookApp(props: StorybookArgs) {
       search: createSearchStore(),
       topSites: createTopSitesStore(),
       vpn: createVpnStore(),
-      rewards: createRewardsStore(),
     }
   }, [])
 
@@ -53,11 +50,9 @@ function StorybookApp(props: StorybookArgs) {
         <SearchContext.Provider value={stores.search}>
           <TopSitesContext.Provider value={stores.topSites}>
             <VpnContext.Provider value={stores.vpn}>
-              <RewardsContext.Provider value={stores.rewards}>
-                <div style={{ position: 'absolute', inset: 0 }}>
-                  <App />
-                </div>
-              </RewardsContext.Provider>
+              <div style={{ position: 'absolute', inset: 0 }}>
+                <App />
+              </div>
             </VpnContext.Provider>
           </TopSitesContext.Provider>
         </SearchContext.Provider>
