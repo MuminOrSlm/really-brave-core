@@ -14,7 +14,6 @@
 #include "base/logging.h"
 #include "base/metrics/histogram_macros.h"
 #include "base/time/time.h"
-#include "brave/components/brave_rewards/core/pref_names.h"
 #include "brave/components/brave_shields/core/browser/brave_shields_utils.h"
 #include "brave/components/misc_metrics/pref_names.h"
 #include "brave/components/p3a_utils/bucket.h"
@@ -38,12 +37,6 @@ constexpr int kDomainsLoadedBuckets[] = {0, 4, 10, 30, 50, 100};
 constexpr int kFailedHTTPSUpgradeBuckets[] = {0, 25, 50, 100, 300, 700};
 constexpr int kBookmarkCountBuckets[] = {0, 5, 20, 100, 500, 1000, 5000, 10000};
 constexpr int kFirstPageLoadTimeBuckets[] = {5, 10, 60, 240, 1440};
-
-constexpr const char* kAllPagesLoadedHistogramNames[] = {
-    kPagesLoadedNonRewardsHistogramName,
-    kPagesLoadedRewardsHistogramName,
-    kPagesLoadedRewardsWalletHistogramName,
-};
 
 constexpr base::TimeDelta kReportInterval = base::Minutes(30);
 constexpr base::TimeDelta kInitReportDelay = base::Seconds(30);
@@ -81,7 +74,6 @@ PageMetrics::PageMetrics(PrefService* local_state,
                          TemplateURLService* template_url_service,
                          FirstRunTimeCallback first_run_time_callback)
     : local_state_(local_state),
-      profile_prefs_(profile_prefs),
       host_content_settings_map_(host_content_settings_map),
       history_service_(history_service),
       first_run_time_callback_(first_run_time_callback),
@@ -129,16 +121,6 @@ PageMetrics::PageMetrics(PrefService* local_state,
         {}, base::BindRepeating(&PageMetrics::OnBookmarkCountResult,
                                 base::Unretained(this)));
   }
-
-  pref_change_registrar_.Init(profile_prefs_);
-  pref_change_registrar_.Add(
-      brave_rewards::prefs::kEnabled,
-      base::BindRepeating(&PageMetrics::ReportPagesLoaded,
-                          base::Unretained(this)));
-  pref_change_registrar_.Add(
-      brave_rewards::prefs::kExternalWalletType,
-      base::BindRepeating(&PageMetrics::ReportPagesLoaded,
-                          base::Unretained(this)));
 }
 
 PageMetrics::~PageMetrics() = default;
@@ -281,35 +263,14 @@ void PageMetrics::ReportPagesLoaded() {
   uint64_t pages_loaded_count = pages_loaded_storage_->GetWeeklySum();
   uint64_t pages_reloaded_count = pages_reloaded_storage_->GetWeeklySum();
 
-  // Report based on Rewards status
-  const char* pages_loaded_histogram_name = nullptr;
-
-  if (profile_prefs_->GetBoolean(brave_rewards::prefs::kEnabled)) {
-    if (profile_prefs_->GetString(brave_rewards::prefs::kExternalWalletType)
-            .empty()) {
-      pages_loaded_histogram_name = kPagesLoadedRewardsHistogramName;
-    } else {
-      pages_loaded_histogram_name = kPagesLoadedRewardsWalletHistogramName;
-    }
-  } else {
-    pages_loaded_histogram_name = kPagesLoadedNonRewardsHistogramName;
-  }
-
-  for (const auto* histogram_name : kAllPagesLoadedHistogramNames) {
-    if (pages_loaded_histogram_name == histogram_name) {
-      p3a_utils::RecordToHistogramBucket(histogram_name, kPagesLoadedBuckets,
-                                         pages_loaded_count);
-    } else {
-      base::UmaHistogramExactLinear(histogram_name, INT_MAX - 1, 7);
-    }
-  }
+  p3a_utils::RecordToHistogramBucket(kPagesLoadedNonRewardsHistogramName,
+                                     kPagesLoadedBuckets, pages_loaded_count);
 
   // Report reloaded pages
   p3a_utils::RecordToHistogramBucket(kPagesReloadedHistogramName,
                                      kPagesLoadedBuckets, pages_reloaded_count);
   VLOG(2) << "PageMetricsService: pages loaded report, loaded count = "
           << pages_loaded_count
-          << " loaded histogram name = " << pages_loaded_histogram_name
           << " reloaded count = " << pages_reloaded_count;
 }
 

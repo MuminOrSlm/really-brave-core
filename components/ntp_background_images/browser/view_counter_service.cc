@@ -23,7 +23,6 @@
 #include "base/task/thread_pool.h"
 #include "brave/components/brave_ads/core/browser/service/ads_service.h"
 #include "brave/components/brave_ads/core/mojom/brave_ads.mojom.h"
-#include "brave/components/brave_rewards/core/pref_names.h"
 #include "brave/components/ntp_background_images/browser/brave_ntp_custom_background_service.h"
 #include "brave/components/ntp_background_images/browser/ntp_background_images_data.h"
 #include "brave/components/ntp_background_images/browser/ntp_p3a_util.h"
@@ -96,10 +95,6 @@ ViewCounterService::ViewCounterService(
   ResetModel();
 
   pref_change_registrar_.Init(prefs_);
-  pref_change_registrar_.Add(
-      brave_rewards::prefs::kEnabled,
-      base::BindRepeating(&ViewCounterService::OnPreferenceChanged,
-                          weak_ptr_factory_.GetWeakPtr()));
   pref_change_registrar_.Add(
       prefs::kNewTabPageShowSponsoredImagesBackgroundImage,
       base::BindRepeating(&ViewCounterService::OnPreferenceChanged,
@@ -302,21 +297,12 @@ void ViewCounterService::ResetModel() {
 }
 
 void ViewCounterService::OnPreferenceChanged(const std::string& pref_name) {
-  if (pref_name == brave_rewards::prefs::kEnabled) {
-    ResetNotificationState();
-    return;
-  }
-
   if (pref_name == prefs::kNewTabPageShowBackgroundImage ||
       pref_name == prefs::kNewTabPageShowSponsoredImagesBackgroundImage) {
     RecordSponsoredImagesEnabledP3A(prefs_);
   }
 
   ResetModel();
-}
-
-void ViewCounterService::ResetNotificationState() {
-  prefs_->SetBoolean(prefs::kBrandedWallpaperNotificationDismissed, false);
 }
 
 void ViewCounterService::RegisterPageView() {

@@ -14,7 +14,6 @@
 #include "brave/components/ai_chat/core/common/buildflags/buildflags.h"
 #include "brave/components/brave_account/features.h"
 #include "brave/components/brave_news/common/buildflags/buildflags.h"
-#include "brave/components/brave_rewards/core/pref_names.h"
 #include "brave/components/brave_shields/core/browser/brave_shields_locale_utils.h"
 #include "brave/components/brave_shields/core/common/features.h"
 #include "brave/components/brave_vpn/common/buildflags/buildflags.h"
@@ -190,10 +189,6 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
 
       {"braveGetStartedTitle", IDS_SETTINGS_BRAVE_GET_STARTED_TITLE},
       {"braveOriginTitle", IDS_SETTINGS_BRAVE_ORIGIN_TITLE},
-      {"braveOriginSectionAdsTitle",
-       IDS_SETTINGS_BRAVE_ORIGIN_ADS_SECTION_TITLE},
-      {"braveOriginRewardsToggleTitle",
-       IDS_SETTINGS_BRAVE_ORIGIN_REWARDS_TOGGLE_TITLE},
       {"braveOriginSectionAnalyticsTitle",
        IDS_SETTINGS_BRAVE_ORIGIN_ANALYTICS_SECTION_TITLE},
       {"braveOriginSectionFeaturesTitle",
@@ -817,7 +812,6 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
 
       // New Tab Page
       {"braveNewTab", IDS_SETTINGS_NEW_TAB},
-      {"braveNewTabBraveRewards", IDS_SETTINGS_NEW_TAB_BRAVE_REWARDS},
       {"braveNewTabNewTabPageShows", IDS_SETTINGS_NEW_TAB_NEW_TAB_PAGE_SHOWS},
       {"braveNewTabNewTabCustomizeWidgets",
        IDS_SETTINGS_NEW_TAB_NEW_TAB_CUSTOMIZE_WIDGETS},
@@ -830,23 +824,6 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
 #endif
       {"shortcutPinned", IDS_SETTINGS_SHORTCUT_PINNED},
 #endif
-      // Rewards page
-      {"braveRewards", IDS_SETTINGS_BRAVE_REWARDS_TITLE},
-      {"braveRewardsDisabledLabel", IDS_SETTINGS_BRAVE_REWARDS_DISABLED_LABEL},
-      {"braveRewardsDisabledSubLabel",
-       IDS_SETTINGS_BRAVE_REWARDS_DISABLED_SUB_LABEL},
-      {"braveRewardsPageLabel", IDS_SETTINGS_BRAVE_REWARDS_PAGE_LABEL},
-      {"braveRewardsShowBraveRewardsButtonLabel",
-       IDS_SETTINGS_BRAVE_REWARDS_SHOW_BRAVE_REWARDS_BUTTON_LABEL},
-
-      // Delete browsing data settings
-      {"clearBraveAdsData", IDS_SETTINGS_CLEAR_BRAVE_ADS_DATA},
-      {"clearBraveAdsDataToastLabel",
-       IDS_SETTINGS_CLEAR_BRAVE_ADS_DATA_TOAST_LABEL},
-      {"clearBraveAdsDataErrorToastLabel",
-       IDS_SETTINGS_CLEAR_BRAVE_ADS_DATA_ERROR_TOAST_LABEL},
-      {"resetRewardsData", IDS_SETTINGS_RESET_REWARDS_DATA},
-
       // Misc (TODO: Organize this)
       {"showSearchTabsBtn", IDS_SETTINGS_TABS_SEARCH_SHOW},
       {"onExitPageTitle", IDS_SETTINGS_BRAVE_ON_EXIT},

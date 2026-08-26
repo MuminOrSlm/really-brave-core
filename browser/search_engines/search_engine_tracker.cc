@@ -9,13 +9,10 @@
 
 #include "base/check.h"
 #include "base/functional/bind.h"
-#include "base/metrics/histogram_functions.h"
 #include "base/metrics/histogram_macros.h"
 #include "base/no_destructor.h"
 #include "base/strings/string_util.h"
 #include "base/time/time.h"
-#include "brave/components/brave_ads/buildflags/buildflags.h"
-#include "brave/components/brave_rewards/core/pref_names.h"
 #include "brave/components/brave_search_conversion/p3a.h"
 #include "brave/components/brave_search_conversion/utils.h"
 #include "brave/components/constants/pref_names.h"
@@ -26,10 +23,6 @@
 #include "chrome/browser/search_engines/template_url_service_factory.h"
 #include "components/keyed_service/content/browser_context_dependency_manager.h"
 #include "components/pref_registry/pref_registry_syncable.h"
-
-#if BUILDFLAG(ENABLE_BRAVE_ADS)
-#include "brave/components/brave_ads/core/public/prefs/pref_names.h"
-#endif
 
 namespace {
 
@@ -201,23 +194,11 @@ SearchEngineTracker::SearchEngineTracker(
       current_default_engine_ = GetSearchEngineProvider(
           url, template_url->GetEngineType(search_terms));
       RecordDefaultEngine();
-      RecordRewardsWalletConnected();
       RecordSwitchP3A(url);
     }
   }
 
   pref_change_registrar_.Init(profile_prefs);
-  pref_change_registrar_.Add(brave_rewards::prefs::kEnabled,
-                             base::BindRepeating(
-                                 [](SearchEngineTracker* self) {
-                                   self->RecordDefaultEngine();
-                                   self->RecordRewardsWalletConnected();
-                                 },
-                                 base::Unretained(this)));
-  pref_change_registrar_.Add(
-      brave_rewards::prefs::kExternalWalletType,
-      base::BindRepeating(&SearchEngineTracker::RecordRewardsWalletConnected,
-                          base::Unretained(this)));
 
 #if BUILDFLAG(ENABLE_WEB_DISCOVERY)
   RecordWebDiscoveryEnabledP3A();
@@ -225,14 +206,7 @@ SearchEngineTracker::SearchEngineTracker(
       kWebDiscoveryEnabled,
       base::BindRepeating(&SearchEngineTracker::RecordWebDiscoveryEnabledP3A,
                           base::Unretained(this)));
-#if BUILDFLAG(ENABLE_BRAVE_ADS)
-  pref_change_registrar_.Add(
-      brave_ads::prefs::kOptedInToNotificationAds,
-      base::BindRepeating(&SearchEngineTracker::RecordWebDiscoveryEnabledP3A,
-                          base::Unretained(this)));
-#endif  // BUILDFLAG(ENABLE_BRAVE_ADS)
-#endif  // BUILDFLAG(ENABLE_EXTENSIONS) ||
-        // BUILDFLAG(ENABLE_WEB_DISCOVERY_NATIVE)
+#endif  // BUILDFLAG(ENABLE_WEB_DISCOVERY)
 }
 
 SearchEngineTracker::~SearchEngineTracker() = default;
@@ -256,7 +230,6 @@ void SearchEngineTracker::OnTemplateURLServiceChanged() {
           url, template_url->GetEngineType(search_terms));
 
       RecordDefaultEngine();
-      RecordRewardsWalletConnected();
 
       default_search_url_ = url;
 
@@ -278,12 +251,6 @@ void SearchEngineTracker::OnTemplateURLServiceChanged() {
 void SearchEngineTracker::RecordWebDiscoveryEnabledP3A() {
   bool enabled = profile_prefs_->GetBoolean(kWebDiscoveryEnabled);
   UMA_HISTOGRAM_BOOLEAN(kWebDiscoveryEnabledMetric, enabled);
-#if BUILDFLAG(ENABLE_BRAVE_ADS)
-  UMA_HISTOGRAM_BOOLEAN(
-      kWebDiscoveryAndAdsMetric,
-      enabled && profile_prefs_->GetBoolean(
-                     brave_ads::prefs::kOptedInToNotificationAds));
-#endif  // BUILDFLAG(ENABLE_BRAVE_ADS)
 
   // Record web discovery default engine metric
   int answer = INT_MAX - 1;
@@ -303,47 +270,6 @@ void SearchEngineTracker::RecordDefaultEngine() {
   p3a_utils::SetCustomAttribute(
       "search_default",
       current_default_engine_ == SearchEngineP3A::kBrave ? "brave" : "other");
-
-  // Record rewards-based metrics
-  bool rewards_enabled =
-      profile_prefs_->GetBoolean(brave_rewards::prefs::kEnabled);
-
-  const char* active_histogram_name;
-  const char* inactive_histogram_name;
-
-  if (rewards_enabled) {
-    active_histogram_name = kRewardsDefaultEngineMetric;
-    inactive_histogram_name = kNonRewardsDefaultEngineMetric;
-  } else {
-    active_histogram_name = kNonRewardsDefaultEngineMetric;
-    inactive_histogram_name = kRewardsDefaultEngineMetric;
-  }
-
-  base::UmaHistogramExactLinear(
-      active_histogram_name, static_cast<int>(current_default_engine_),
-      static_cast<int>(SearchEngineP3A::kMaxValue) + 1);
-  base::UmaHistogramExactLinear(
-      inactive_histogram_name, INT_MAX - 1,
-      static_cast<int>(SearchEngineP3A::kMaxValue) + 1);
-}
-
-void SearchEngineTracker::RecordRewardsWalletConnected() {
-  // Record wallet connection status for non-Brave Search users with Rewards
-  // enabled
-  bool rewards_enabled =
-      profile_prefs_->GetBoolean(brave_rewards::prefs::kEnabled);
-  bool is_brave_search = current_default_engine_ == SearchEngineP3A::kBrave;
-  bool condition_met = !is_brave_search && rewards_enabled;
-
-  int wallet_connected_answer = INT_MAX - 1;
-  if (condition_met) {
-    wallet_connected_answer =
-        !profile_prefs_->GetString(brave_rewards::prefs::kExternalWalletType)
-             .empty();
-  }
-
-  UMA_HISTOGRAM_EXACT_LINEAR(kNonBraveSearchWalletConnectedMetric,
-                             wallet_connected_answer, 2);
 }
 
 void SearchEngineTracker::RecordSwitchP3A(const GURL& url) {

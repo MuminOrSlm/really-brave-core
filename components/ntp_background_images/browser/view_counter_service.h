@@ -148,7 +148,6 @@ class ViewCounterService : public KeyedService,
 
   void ParseAndSaveNewTabPageAdsCallback(bool success);
 
-  void ResetNotificationState();
   bool IsShowBackgroundImageOptedIn() const;
   bool IsSponsoredImagesWallpaperOptedIn() const;
 

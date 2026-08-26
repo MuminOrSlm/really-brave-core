@@ -24,7 +24,6 @@
 #include "brave/components/misc_metrics/navigation_source_metrics.h"
 #include "components/browsing_data/core/counters/browsing_data_counter.h"
 #include "components/history/core/browser/history_types.h"
-#include "components/prefs/pref_change_registrar.h"
 
 class HostContentSettingsMap;
 class PrefRegistrySimple;
@@ -48,10 +47,6 @@ namespace misc_metrics {
 
 inline constexpr char kPagesLoadedNonRewardsHistogramName[] =
     "Brave.Core.PagesLoaded.NonRewards";
-inline constexpr char kPagesLoadedRewardsHistogramName[] =
-    "Brave.Core.PagesLoaded.Rewards";
-inline constexpr char kPagesLoadedRewardsWalletHistogramName[] =
-    "Brave.Core.PagesLoaded.RewardsWallet";
 inline constexpr char kPagesReloadedHistogramName[] =
     "Brave.Core.PagesReloaded";
 inline constexpr char kDomainsLoadedDefaultHistogramName[] =
@@ -161,7 +156,6 @@ class PageMetrics : public DefaultBrowserMonitor::Observer,
   std::unique_ptr<browsing_data::BookmarkCounter> bookmark_counter_;
 
   raw_ptr<PrefService> local_state_ = nullptr;
-  raw_ptr<PrefService> profile_prefs_ = nullptr;
   raw_ptr<HostContentSettingsMap> host_content_settings_map_ = nullptr;
   raw_ptr<history::HistoryService> history_service_ = nullptr;
 
@@ -180,8 +174,6 @@ class PageMetrics : public DefaultBrowserMonitor::Observer,
 
   BraveSearchMetrics brave_search_metrics_;
   NavigationSourceMetrics navigation_source_metrics_;
-
-  PrefChangeRegistrar pref_change_registrar_;
 
   base::WeakPtrFactory<PageMetrics> weak_ptr_factory_{this};
 };

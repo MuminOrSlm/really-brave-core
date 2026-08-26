@@ -20,17 +20,12 @@ import {BrowsingDataType} from '../clear_browsing_data_dialog/clear_browsing_dat
 import type {UpdateSyncStateEvent} from '../clear_browsing_data_dialog/clear_browsing_data_browser_proxy.js';
 import {loadTimeData} from '../i18n_setup.js'
 
-import {
-  BraveClearBrowsingDataDialogBrowserProxy,
-  BraveClearBrowsingDataDialogBrowserProxyImpl
-} from './brave_clear_browsing_data_dialog_proxy.js'
 
 // Casts `this` through `unknown` to access private properties/methods from
 // parent class.
 // @ts-ignore overrides private method from parent class
 export class BraveSettingsClearBrowsingDataDialogElement
   extends SettingsClearBrowsingDataDialogElement {
-  declare private braveRewardsEnabled_: boolean
   declare private tabsNames_: string[]
   declare private selectedTabIndex_: number
   declare private isNonGoogleDse_: boolean
@@ -42,16 +37,10 @@ export class BraveSettingsClearBrowsingDataDialogElement
     ]
   }
 
-  private clearDataBrowserProxy_: BraveClearBrowsingDataDialogBrowserProxy =
-    BraveClearBrowsingDataDialogBrowserProxyImpl.getInstance()
-
-  private isClearingBraveAdsData_ = false
-
   constructor() {
     super()
 
     // Initialize new properties
-    this.braveRewardsEnabled_ = false
     this.tabsNames_ = [
       loadTimeData.getString('clearBrowsingData'),
       loadTimeData.getString('onExitPageTitle')
@@ -63,15 +52,6 @@ export class BraveSettingsClearBrowsingDataDialogElement
 
   override ready() {
     super.ready()
-
-    this.addWebUiListener(
-      'brave-rewards-enabled-changed', (enabled: boolean) => {
-        this.braveRewardsEnabled_ = enabled
-      })
-
-    this.clearDataBrowserProxy_.getBraveRewardsEnabled().then((enabled) => {
-      this.braveRewardsEnabled_ = enabled
-    })
 
     // Listen for sync state updates
     this.addWebUiListener(
@@ -96,9 +76,6 @@ export class BraveSettingsClearBrowsingDataDialogElement
     // Set up event listeners
     this.addEventListener('clear-data-on-exit-page-change',
       this.onClearDataOnExitPageChange_)
-
-    this.shadowRoot!.querySelector('#clearBraveAdsData')
-      ?.addEventListener('click', this.clearBraveAdsData_)
 
     this.shadowRoot!.querySelector('#saveOnExitSettingsConfirm')!
       .addEventListener('click', this.saveOnExitSettings_)
@@ -216,34 +193,4 @@ export class BraveSettingsClearBrowsingDataDialogElement
     this.$.deleteBrowsingDataDialog.close()
   }
 
-  /**
-   * Clears Brave Ads data.
-   */
-  private clearBraveAdsData_ = async (e: Event) => {
-    e.preventDefault()
-
-    if (this.isClearingBraveAdsData_) {
-      return
-    }
-    this.isClearingBraveAdsData_ = true
-
-    const success = await this.clearDataBrowserProxy_.clearBraveAdsData()
-
-    this.isClearingBraveAdsData_ = false
-
-    this.dispatchEvent(new CustomEvent('browsing-data-deleted', {
-      bubbles: true,
-      composed: true,
-      detail: {
-        deletionConfirmationText: loadTimeData.getString(
-          success
-            ? 'clearBraveAdsDataToastLabel'
-            : 'clearBraveAdsDataErrorToastLabel')
-      }
-    }))
-
-    if (this.$.deleteBrowsingDataDialog.open) {
-      this.$.deleteBrowsingDataDialog.close()
-    }
-  }
 }
