@@ -108,7 +108,6 @@ third_party/bitcoin-core/BUILD.gn @brave/sec-team
 
 # Network auditor
 browser/net/brave_network_audit_allowed_lists.h @brave/sec-team
-browser/net/brave_network_audit_rewards_browsertest.cc @brave/sec-team
 browser/net/brave_network_audit_search_ad_browsertest.cc @brave/sec-team
 
 # Chromium and Toolchains
