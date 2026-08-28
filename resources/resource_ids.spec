@@ -43,9 +43,6 @@
   "brave/app/theme/brave_unscaled_resources.grd": {
     "includes": [53180],
   },
-  "brave/components/brave_rewards/resources/brave_rewards_static_resources.grd": {
-    "includes": [53200],
-  },
   # This file is generated during the build.
   "<(SHARED_INTERMEDIATE_DIR)/brave/web-ui-rewards_internals/rewards_internals.grd": {
     "META": {"sizes": {"includes": [10]}},

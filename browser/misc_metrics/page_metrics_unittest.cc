@@ -249,38 +249,7 @@ TEST_F(PageMetricsUnitTest, PagesLoadedCount) {
                                       1);
   histogram_tester_.ExpectBucketCount(kPagesReloadedHistogramName, 1, 1);
 
-  // Change to Rewards enabled
-  profile_->GetPrefs()->SetBoolean(brave_rewards::prefs::kEnabled, true);
-
-  histogram_tester_.ExpectBucketCount(kPagesLoadedNonRewardsHistogramName,
-                                      INT_MAX - 1, 1);
-  histogram_tester_.ExpectBucketCount(kPagesLoadedRewardsHistogramName, 2, 1);
-
-  task_environment_.FastForwardBy(base::Minutes(30));
-  histogram_tester_.ExpectBucketCount(kPagesLoadedRewardsHistogramName, 2, 2);
-  histogram_tester_.ExpectBucketCount(kPagesReloadedHistogramName, 1, 3);
-
-  // Change to Rewards with wallet
-  profile_->GetPrefs()->SetString(brave_rewards::prefs::kExternalWalletType,
-                                  "uphold");
-
-  for (size_t i = 0; i < 30; i++) {
-    page_metrics_service_->IncrementPagesLoadedCount(false, false);
-  }
-
-  task_environment_.FastForwardBy(base::Minutes(30));
-  histogram_tester_.ExpectBucketCount(kPagesLoadedRewardsWalletHistogramName, 3,
-                                      1);
-  histogram_tester_.ExpectBucketCount(kPagesReloadedHistogramName, 1, 5);
-
-  histogram_tester_.ExpectTotalCount(kPagesLoadedNonRewardsHistogramName, 7);
-  histogram_tester_.ExpectTotalCount(kPagesLoadedRewardsHistogramName, 7);
-  histogram_tester_.ExpectTotalCount(kPagesLoadedRewardsWalletHistogramName, 7);
-  histogram_tester_.ExpectTotalCount(kPagesReloadedHistogramName, 7);
   task_environment_.FastForwardBy(base::Days(7));
-  EXPECT_GT(histogram_tester_.GetBucketCount(
-                kPagesLoadedRewardsWalletHistogramName, 0),
-            1);
   EXPECT_GT(histogram_tester_.GetBucketCount(kPagesReloadedHistogramName, 0),
             1);
 }
