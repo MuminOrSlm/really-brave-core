@@ -14,8 +14,9 @@ S'il n'y est pas : `gh repo clone MuminOrSlm/really-brave-notes ../really-brave-
 
 ## À chaque travail, que ce soit sur le PC ou sur le serveur
 
-1. **Au début** : `git pull` ici **et** dans `../really-brave-notes`, puis lis les notes (au minimum
-   NEL_CONTEXTE.html et la note du chantier en cours) avant de toucher au code.
+1. **Au début** : `git pull` ici **et** dans `../really-brave-notes`, puis lis la mémoire de Claude
+   (`../really-brave-notes/memoire-claude/`, qui fait foi sur toutes les machines) et les notes (au minimum
+   NEL_CONTEXTE.html, NEL_JOURNAL.html et la note du chantier en cours) avant de toucher au code.
 2. **À la fin** : ajoute dans les notes ce qui a été fait, ce qui reste à faire et les pièges rencontrés, en suivant
    leur format. Puis demande « Je fais commit et push ? » et, après le oui, commit et push **les deux dépôts** :
    le code ici, les notes dans `../really-brave-notes`.
